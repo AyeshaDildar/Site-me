@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayesha Dildar | Neon Portfolio</title>
+
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ===== NEON DARK LUXURY THEME ===== */
+:root{
+  --bg:#0b0b14;
+  --card:rgba(255,255,255,0.08);
+  --primary:#7c3aed;
+  --accent:#ff3d81;
+  --neon:#22d3ee;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --glass:rgba(255,255,255,0.12);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+  background:radial-gradient(circle at top,#14142b,#05050a);
+  color:var(--text);
+  cursor:none;
+  overflow-x:hidden;
+}
+
+/* ===== CUSTOM CURSOR ===== */
+.cursor{
+  position:fixed;
+  width:18px;height:18px;
+  border:2px solid var(--accent);
+  border-radius:50%;
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:.15s;
+  z-index:9999;
+}
+.cursor::after{
+  content:'';
+  width:6px;height:6px;
+  background:var(--accent);
+  border-radius:50%;
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;width:100%;
+  background:rgba(5,5,15,.65);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.05);
+  z-index:1000;
+}
+nav ul{
+  display:flex;justify-content:center;list-style:none;
+}
+nav ul li a{
+  padding:20px 26px;
+  text-decoration:none;
+  color:var(--text);
+  letter-spacing:2px;
+  font-size:12px;
+  transition:.3s;
+}
+nav ul li a:hover{
+  color:var(--accent);
+  text-shadow:0 0 15px var(--accent);
+}
+
+/* HEADER */
+header{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+}
+header h1{
+  font-family:'Playfair Display',serif;
+  font-size:72px;
+  background:linear-gradient(90deg,var(--accent),var(--neon));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 40px rgba(255,61,129,.6);
+}
+header p{
+  margin-top:20px;
+  letter-spacing:5px;
+  color:var(--muted);
+}
+
+/* SECTIONS */
+section{
+  padding:120px 20px;
+  max-width:1200px;
+  margin:auto;
+}
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:46px;
+  margin-bottom:70px;
+  text-align:center;
+  color:#fff;
+  text-shadow:0 0 25px var(--primary);
+}
+
+/* GLASS CARDS */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:45px;
+}
+.card{
+  background:linear-gradient(145deg,var(--glass),rgba(255,255,255,.02));
+  backdrop-filter:blur(18px);
+  border-radius:28px;
+  padding:45px 35px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 0 40px rgba(124,58,237,.15);
+  transition:.5s;
+  opacity:0;
+  transform:translateY(60px);
+}
+.card.show{opacity:1;transform:translateY(0)}
+.card:hover{
+  transform:translateY(-15px) scale(1.05);
+  box-shadow:
+    0 0 25px var(--accent),
+    0 0 55px var(--primary),
+    inset 0 0 25px rgba(255,255,255,.1);
+}
+
+/* ICON NEON */
+.icon{
+  font-size:52px;
+  margin-bottom:25px;
+  color:var(--neon);
+  text-shadow:0 0 20px var(--neon);
+}
+.card h3{
+  font-family:'Playfair Display',serif;
+  margin-bottom:12px;
+}
+.card p{color:var(--muted)}
+
+/* ABOUT */
+.about{
+  text-align:center;
+  max-width:900px;
+  margin:auto;
+  opacity:0;
+  transform:translateY(60px);
+}
+.about.show{opacity:1;transform:translateY(0)}
+.about p{
+  margin-bottom:24px;
+  font-size:19px;
+  color:#d1d5db;
+}
+
+/* CONTACT */
+.contact-box{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:60px;
+}
+form input,form textarea{
+  width:100%;
+  padding:18px;
+  background:#07070f;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:16px;
+  color:#fff;
+}
+.btn{
+  margin-top:15px;
+  background:linear-gradient(90deg,var(--accent),var(--primary));
+  border:none;
+  padding:18px 45px;
+  border-radius:50px;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 0 35px var(--accent);
+  transition:.3s;
+}
+.btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 55px var(--neon);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:80px 20px;
+  color:var(--muted);
+  border-top:1px solid rgba(255,255,255,.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="cursor"></div>
+
+<nav>
+  <ul>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#skills">EXPERTISE</a></li>
+    <li><a href="#projects">WORK</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<header>
+  <h1>Ayesha Dildar</h1>
+  <p>DIGITAL ARTIST • NEON UI DEVELOPER</p>
+</header>
+
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about">
+    <p>I create bold, futuristic, neon-inspired digital experiences.</p>
+    <p>I blend modern UI, motion, glassmorphism and dark luxury aesthetics.</p>
+    <p>My designs are meant to stop scrolling and leave impact.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>My Expertise</h2>
+  <div class="grid">
+    <div class="card"><div class="icon"><i class="fa-solid fa-pen-nib"></i></div><h3>UI / UX</h3><p>Neon & luxury interfaces</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-code"></i></div><h3>Web Dev</h3><p>Modern interactive websites</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-bolt"></i></div><h3>Animations</h3><p>Micro-interactions & scroll</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-layer-group"></i></div><h3>Glass UI</h3><p>Glassmorphism systems</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>What I Love</h2>
+  <div class="grid">
+    <div class="card"><div class="icon"><i class="fa-solid fa-moon"></i></div><h3>Dark UI</h3><p>Moody futuristic designs</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-rocket"></i></div><h3>Landing Pages</h3><p>High-impact visuals</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-gem"></i></div><h3>Luxury Brands</h3><p>Premium aesthetics</p></div>
+    <div class="card"><div class="icon"><i class="fa-solid fa-wand-magic"></i></div><h3>Concept UI</h3><p>Experimental interfaces</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Let’s Connect</h2>
+  <div class="contact-box">
+    <div>
+      <p>Email: hello@ayeshadildar.com</p>
+      <p>Available for Freelance</p>
+    </div>
+    <form>
+      <input type="text" placeholder="Name">
+      <input type="email" placeholder="Email">
+      <textarea rows="5" placeholder="Message"></textarea>
+      <button class="btn">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2024 Ayesha Dildar • Neon Crafted 💜</p>
+</footer>
+
+<script>
+/* Scroll reveal */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting)e.target.classList.add('show');
+  });
+},{threshold:0.2});
+document.querySelectorAll('.card,.about').forEach(el=>observer.observe(el));
+
+/* Cursor */
+const cursor=document.querySelector('.cursor');
+document.addEventListener('mousemove',e=>{
+  cursor.style.left=e.clientX+'px';
+  cursor.style.top=e.clientY+'px';
+});
+</script>
+
+</body>
+</html>
